@@ -1,0 +1,138 @@
+<?php
+$conn= mysqli_connect("localhost","root","","inscription_bdd");
+$resultat = mysqli_query($conn,"SELECT * FROM etudiant");
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nouvelle liste</title>
+
+    <style>
+        body{
+            background-color:rgb(210, 220, 217);
+            font-family:'segeoe UI',Tahoma,verdana,sans-serif;
+            padding: 40px;
+
+
+        }
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            font-family:Arial;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,O.1);
+            border-radius: 8px;
+            overflow: hidden; /* pour que les coins arrondis fonctionnent*/
+        }
+        th,td{
+            border: 1px solid #333;
+            padding: 10px;
+            text-align:left;
+
+        }
+        th{
+            background-color: #007bff;
+            color:white;
+            text-align: left;
+            padding: 10px;
+        }
+        td{
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            color:#555;
+
+        }
+        tr:hover{
+            background-color:#f1f1f1;
+            cursor: pointer; /* effect  au survol de la souris */ 
+        }
+        tr:nth-child(even){
+            background-color:#fafafa;
+        }
+        h2{
+            color:#333;
+            text-align:center;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        .btn{
+            display: inline-block;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight:bold;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s; /*petit effect au survol */
+              
+        }
+
+        .btn-supprimer{
+            background-color:#dc3545;
+        }
+        .btn-modifier{
+            background-color:#007bff;
+            
+        }
+        .btn:hover 
+         {
+            opacity: 0.8;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+          
+        }
+    </style>
+</head>
+<body>
+    <h2>LISTE DES ETUDIANTS</h2>
+    <p>Nombre
+        d'enregistrement: <?php echo
+        mysqli_num_rows($resultat);?>
+    </p>
+    <table>
+        <tr>
+            <th>id</th>
+            <th>nom</th>
+            <th>postnom</th>
+            <th>datedenaissance</th>
+            <th>action</th>
+        </tr>
+        <?php
+        while ($row =
+        mysqli_fetch_assoc($resultat)) {
+            echo "<tr>" ;
+            echo "<td>" . $row['id'] . "</td>" ;
+            echo "<td>" . $row['nom'] . "</td>" ;
+            echo "<td>" . $row['postnom'] . "</td>" ;
+            echo "<td>" . $row['datenaissance'] . "</td>" ;
+            echo"<td>
+                  <a href='Modifier.php?
+                  id=" . $row['id'] . "' class='btn-action
+                  btn-modifier style='color:bleu; padding: 5px 10px; text-decoration:none;
+                  border-radius: 5px;'>Modifier</a> 
+                  <a href='Supprimer.php?
+                  id=" . $row['id'] . " ' class= 'btn-action  btn-supprimer ' onclick='return confirm(\"Supprimer cet etudiant?\")'>Supprimer</a>
+                  </td>";
+                  echo"</tr>";
+
+                  
+        }
+        ?>
+    </table>
+    <br>
+      
+     <div style="margin-top:20px; text-align: center;">
+        <a href="inscription.html" class="btn" 
+        style="background-color:#28a745;color:white;
+        padding: 10px 20px;text-decoration:none;">+ inscrire un nouvel etudiant </a> <br><br>
+        
+        <a href="acceuil.html" class="btn" style="background-color: #007bff;;color:white;padding: 10px 20px;
+        text-decoration:none;">Retour au menu</a>
+
+        
+    </div>
+</body>
+</html>
+?>
